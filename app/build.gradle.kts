@@ -3,10 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "com.wharf.teenpattiocr"
+    namespace = "com.wharf.rummybot"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.wharf.teenpattiocr"
+        applicationId = "com.wharf.rummybot"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
