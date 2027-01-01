@@ -11,39 +11,42 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 class MainActivity : Activity() {
-
     private val REQ = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(48, 48, 48, 48)
-        }
-        root.addView(TextView(this).apply {
-            text = "1. Grant overlay\n" +
-                   "2. Start capture (Allow screen capture)\n" +
-                   "3. Open Rummy app"
-        })
-        root.addView(Button(this).apply {
-            text = "Grant overlay"
-            setOnClickListener {
-                startActivity(
-                    Intent(
-                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        Uri.parse("package:$packageName")
+        try {
+            val root = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(48, 48, 48, 48)
+            }
+            root.addView(TextView(this).apply {
+                text = "1. Grant overlay\n2. Start capture\n3. Open app"
+            })
+            root.addView(Button(this).apply {
+                text = "Grant overlay"
+                setOnClickListener {
+                    startActivity(
+                        Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:$packageName")
+                        )
                     )
-                )
-            }
-        })
-        root.addView(Button(this).apply {
-            text = "Start capture"
-            setOnClickListener {
-                val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-                startActivityForResult(mpm.createScreenCaptureIntent(), REQ)
-            }
-        })
-        setContentView(root)
+                }
+            })
+            root.addView(Button(this).apply {
+                text = "Start capture"
+                setOnClickListener {
+                    val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                    startActivityForResult(mpm.createScreenCaptureIntent(), REQ)
+                }
+            })
+            setContentView(root)
+        } catch (t: Throwable) {
+            val tv = TextView(this)
+            tv.text = "ERR: ${t.message}"
+            setContentView(tv)
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
